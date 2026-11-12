@@ -5,11 +5,7 @@ ORDER BY TABLE_NAME, ORDINAL_POSITION;
 DROP TABLE IF EXISTS dbo.UserPreferences;
 DROP TABLE IF EXISTS dbo.SkiResortExplorerUser;
 
--- MIST353F26 Group 3 - Ski Resort Explorer
--- Builds the tables from the Lucidchart class diagram.
--- Run against: mist353f26group3 (check the bottom bar - NOT master)
 
--- Drop in child-first order so foreign keys don't block anything
 IF OBJECT_ID('dbo.ResortComparisonResort', 'U') IS NOT NULL DROP TABLE dbo.ResortComparisonResort;
 IF OBJECT_ID('dbo.ResortComparison', 'U') IS NOT NULL DROP TABLE dbo.ResortComparison;
 IF OBJECT_ID('dbo.Favorite', 'U') IS NOT NULL DROP TABLE dbo.Favorite;
@@ -52,7 +48,7 @@ CREATE TABLE dbo.RunProfile (
 );
 GO
 
--- "User" is a reserved word in SQL Server, so the table keeps the group's existing name
+
 CREATE TABLE dbo.SkiResortExplorerUser (
     UserID INT NOT NULL IDENTITY(1,1),
     UserFirstName NVARCHAR(50) NOT NULL,
@@ -67,7 +63,6 @@ CREATE TABLE dbo.SkiResortExplorerUser (
 );
 GO
 
--- 0..1 per user: the weights used to rank resorts
 CREATE TABLE dbo.UserPreference (
     PreferenceID INT NOT NULL IDENTITY(1,1),
     UserID INT NOT NULL,
@@ -109,7 +104,7 @@ CREATE TABLE dbo.Favorite (
 );
 GO
 
--- A user's saved comparison...
+
 CREATE TABLE dbo.ResortComparison (
     ComparisonID INT NOT NULL IDENTITY(1,1),
     UserID INT NOT NULL,
@@ -119,7 +114,7 @@ CREATE TABLE dbo.ResortComparison (
 );
 GO
 
--- ...and the resorts in it (the diagram's List<Resort>)
+
 CREATE TABLE dbo.ResortComparisonResort (
     ComparisonID INT NOT NULL,
     ResortID INT NOT NULL,
