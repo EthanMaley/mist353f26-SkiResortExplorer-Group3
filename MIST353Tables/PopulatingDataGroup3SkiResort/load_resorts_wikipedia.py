@@ -15,9 +15,7 @@ import pandas as pd
 import pyodbc
 import requests
 
-# ---------------------------------------------------------------------------
-# DATABASE (Group 3) - fill in your login/password, don't commit them to GitHub
-# ---------------------------------------------------------------------------
+
 CONN_STR = (
     "Driver={ODBC Driver 18 for SQL Server};"
     "Server=tcp:mist353f26-gorman-server.database.windows.net,1433;"
