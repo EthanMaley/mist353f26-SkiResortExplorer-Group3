@@ -6,23 +6,27 @@ Fill the user-side tables for Group 3 with realistic fake test data:
 Run load_resorts_wikipedia.py FIRST - everything here links to rows in Resort.
 
 Setup:
-    pip install pyodbc faker
+    pip install pyodbc faker python-dotenv
 """
 import random
 from datetime import timedelta
 
+import os
 import pyodbc
+from dotenv import find_dotenv, load_dotenv
 from faker import Faker
 
 # ---------------------------------------------------------------------------
 # DATABASE (Group 3) - same login as load_resorts_wikipedia.py, don't commit it
 # ---------------------------------------------------------------------------
+# Login comes from the .env file in the repo root (git ignores it; see .env.example)
+load_dotenv(find_dotenv())
 CONN_STR = (
     "Driver={ODBC Driver 18 for SQL Server};"
-    "Server=tcp:mist353f26-gorman-server.database.windows.net,1433;"
-    "Database=mist353f26group3;"
-    "Uid=jgorman04;"
-    "Pwd=ADBjp2004;"
+    f"Server=tcp:{os.environ['DB_SERVER']},1433;"
+    f"Database={os.environ['DB_NAME']};"
+    f"Uid={os.environ['DB_USER']};"
+    f"Pwd={os.environ['DB_PASSWORD']};"
     "Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
 )
 

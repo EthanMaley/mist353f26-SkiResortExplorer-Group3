@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ski Resort Explorer app
+UI/UISkills/
+UI/node_modules/
+UI/dist/

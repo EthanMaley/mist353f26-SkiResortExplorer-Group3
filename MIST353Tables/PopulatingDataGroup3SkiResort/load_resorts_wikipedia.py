@@ -5,7 +5,7 @@ Load the Resort table for Group 3 from Wikipedia's
 Free: no API key, no account, no credit card.
 
 Setup:
-    pip install requests pyodbc pandas lxml
+    pip install requests pyodbc pandas lxml python-dotenv
 """
 import os
 import re
@@ -13,15 +13,18 @@ from io import StringIO
 
 import pandas as pd
 import pyodbc
+from dotenv import find_dotenv, load_dotenv
 import requests
 
 
+# Login comes from the .env file in the repo root (git ignores it; see .env.example)
+load_dotenv(find_dotenv())
 CONN_STR = (
     "Driver={ODBC Driver 18 for SQL Server};"
-    "Server=tcp:mist353f26-gorman-server.database.windows.net,1433;"
-    "Database=mist353f26group3;"
-    "Uid=jgorman04;"
-    "Pwd=ADBjp2004;"
+    f"Server=tcp:{os.environ['DB_SERVER']},1433;"
+    f"Database={os.environ['DB_NAME']};"
+    f"Uid={os.environ['DB_USER']};"
+    f"Pwd={os.environ['DB_PASSWORD']};"
     "Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
 )
 

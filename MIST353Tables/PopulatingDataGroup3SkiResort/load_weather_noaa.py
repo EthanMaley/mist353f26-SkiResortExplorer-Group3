@@ -10,7 +10,7 @@ NOAA only covers the US, so Canadian resorts are skipped.
 Re-run any time to refresh: existing periods are updated, new ones added.
 
 Setup:
-    pip install requests pyodbc
+    pip install requests pyodbc python-dotenv
     Run CreateResortWeather.sql first.
 """
 import json
@@ -19,17 +19,20 @@ import time
 from datetime import datetime
 
 import pyodbc
+from dotenv import find_dotenv, load_dotenv
 import requests
 
 # ---------------------------------------------------------------------------
 # DATABASE (Group 3) - same login as the other scripts, don't commit it
 # ---------------------------------------------------------------------------
+# Login comes from the .env file in the repo root (git ignores it; see .env.example)
+load_dotenv(find_dotenv())
 CONN_STR = (
     "Driver={ODBC Driver 18 for SQL Server};"
-    "Server=tcp:mist353f26-gorman-server.database.windows.net,1433;"
-    "Database=mist353f26group3;"
-    "Uid=jgorman04;"
-    "Pwd=ADBjp2004;"
+    f"Server=tcp:{os.environ['DB_SERVER']},1433;"
+    f"Database={os.environ['DB_NAME']};"
+    f"Uid={os.environ['DB_USER']};"
+    f"Pwd={os.environ['DB_PASSWORD']};"
     "Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
 )
 
